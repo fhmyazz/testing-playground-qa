@@ -21,7 +21,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const res = pm.response.json()\r\n\r\npm.environment.set(\"token_alice\", res.data.token)"
+                  "const res = pm.response.json()\n\npm.environment.set(\"token_alice\", res.data.token)\n\npm.test(\"Token is set correctly\", function () {\n    pm.response.to.have.status(200)\n})\n\npm.test(\"Response has success: true\", function(){\n    pm.expect(res.success).to.eql(true)\n})"
                 ]
               }
             }
@@ -236,12 +236,10 @@
               }
             },
             "url": {
-              "raw": "http://localhost:3000/api/posts",
-              "protocol": "http",
+              "raw": "{{baseUrl}}/api/posts",
               "host": [
-                "localhost"
+                "{{baseUrl}}"
               ],
-              "port": "3000",
               "path": [
                 "api",
                 "posts"
@@ -282,12 +280,10 @@
               }
             },
             "url": {
-              "raw": "http://localhost:3000/api/posts/{{postId_alice}}",
-              "protocol": "http",
+              "raw": "{{baseUrl}}/api/posts/{{postId_alice}}",
               "host": [
-                "localhost"
+                "{{baseUrl}}"
               ],
-              "port": "3000",
               "path": [
                 "api",
                 "posts",
@@ -335,12 +331,10 @@
               }
             },
             "url": {
-              "raw": "http://localhost:3000/api/posts",
-              "protocol": "http",
+              "raw": "{{baseUrl}}/api/posts",
               "host": [
-                "localhost"
+                "{{baseUrl}}"
               ],
-              "port": "3000",
               "path": [
                 "api",
                 "posts"
@@ -387,12 +381,10 @@
               }
             },
             "url": {
-              "raw": "http://localhost:3000/api/posts",
-              "protocol": "http",
+              "raw": "{{baseUrl}}/api/posts",
               "host": [
-                "localhost"
+                "{{baseUrl}}"
               ],
-              "port": "3000",
               "path": [
                 "api",
                 "posts"
@@ -412,6 +404,15 @@
                   "const token = pm.environment.get(\"token_alice\")\r\n\r\npm.request.headers.upsert({\r\n    key: \"Authorization\",\r\n    value: `Bearer ${token}`\r\n});"
                 ]
               }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r\n    pm.response.to.have.status(200)\r\n})"
+                ]
+              }
             }
           ],
           "request": {
@@ -422,7 +423,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"title\":\"ini update judul\",\r\n    \"content\":\"This post posted using api 55\",\r\n    \"status\":\"draft\"\r\n}",
+              "raw": "{\r\n    \"title\":\"ini update judul\",\r\n    \"content\":\"This post posted using api 55\",\r\n    \"status\":\"published\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -430,12 +431,10 @@
               }
             },
             "url": {
-              "raw": "http://localhost:3000/api/posts/{{postId_alice}}",
-              "protocol": "http",
+              "raw": "{{baseUrl}}/api/posts/{{postId_alice}}",
               "host": [
-                "localhost"
+                "{{baseUrl}}"
               ],
-              "port": "3000",
               "path": [
                 "api",
                 "posts",
@@ -456,15 +455,6 @@
                   "const token = pm.environment.get(\"token_alice\")\r\n\r\npm.request.headers.upsert({\r\n    key: \"Authorization\",\r\n    value: `Bearer ${token}`\r\n});"
                 ]
               }
-            },
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  ""
-                ]
-              }
             }
           ],
           "request": {
@@ -483,16 +473,159 @@
               }
             },
             "url": {
-              "raw": "http://localhost:3000/api/posts/{{postId_alice}}",
-              "protocol": "http",
+              "raw": "{{baseUrl}}/api/posts/{{postId_alice}}",
               "host": [
-                "localhost"
+                "{{baseUrl}}"
               ],
-              "port": "3000",
               "path": [
                 "api",
                 "posts",
                 "{{postId_alice}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "07-search_post",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"token_alice\")\r\n\r\npm.request.headers.upsert({\r\n    key: \"Authorization\",\r\n    value: `Bearer ${token}`\r\n});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json()\r\n\r\npm.environment.set(\"postId_alice\", res.data.posts[0].id)"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/posts?q=api",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "posts"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "api"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "08-filter_post",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"token_alice\")\r\n\r\npm.request.headers.upsert({\r\n    key: \"Authorization\",\r\n    value: `Bearer ${token}`\r\n});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json()\r\n\r\npm.environment.set(\"postId_alice\", res.data.posts[0].id)"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/posts?status=draft",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "posts"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "draft"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "09-pagination",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const token = pm.environment.get(\"token_alice\")\r\n\r\npm.request.headers.upsert({\r\n    key: \"Authorization\",\r\n    value: `Bearer ${token}`\r\n});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json()\r\n\r\npm.environment.set(\"postId_alice\", res.data.posts[0].id)"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/posts?page=1&limit=30",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "posts"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "30"
+                }
               ]
             }
           },
@@ -514,6 +647,15 @@
                   "const token = pm.environment.get(\"token_alice\")\r\n\r\npm.request.headers.upsert({\r\n    key: \"Authorization\",\r\n    value: `Bearer ${token}`\r\n});"
                 ]
               }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {\r\n    pm.response.to.have.status(201)\r\n})"
+                ]
+              }
             }
           ],
           "request": {
@@ -523,12 +665,10 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "http://localhost:3000/api/posts/{{postId_alice}}/likes",
-              "protocol": "http",
+              "raw": "{{baseUrl}}/api/posts/{{postId_alice}}/likes",
               "host": [
-                "localhost"
+                "{{baseUrl}}"
               ],
-              "port": "3000",
               "path": [
                 "api",
                 "posts",
@@ -550,6 +690,15 @@
                   "const token = pm.environment.get(\"token_alice\")\r\n\r\npm.request.headers.upsert({\r\n    key: \"Authorization\",\r\n    value: `Bearer ${token}`\r\n});"
                 ]
               }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Draft posts cannot be liked\", function () {\r\n    pm.response.to.have.status(400)\r\n})"
+                ]
+              }
             }
           ],
           "request": {
@@ -568,12 +717,10 @@
               }
             },
             "url": {
-              "raw": "http://localhost:3000/api/posts/{{postId_alice_draft}}/likes",
-              "protocol": "http",
+              "raw": "{{baseUrl}}/api/posts/{{postId_alice_draft}}/likes",
               "host": [
-                "localhost"
+                "{{baseUrl}}"
               ],
-              "port": "3000",
               "path": [
                 "api",
                 "posts",
@@ -604,12 +751,10 @@
             "method": "DELETE",
             "header": [],
             "url": {
-              "raw": "http://localhost:3000/api/posts/{{postId_alice}}/likes",
-              "protocol": "http",
+              "raw": "{{baseUrl}}/api/posts/{{postId_alice}}/likes",
               "host": [
-                "localhost"
+                "{{baseUrl}}"
               ],
-              "port": "3000",
               "path": [
                 "api",
                 "posts",
@@ -645,12 +790,10 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "http://localhost:3000/api/posts/11/comments",
-              "protocol": "http",
+              "raw": "{{baseUrl}}/api/posts/11/comments",
               "host": [
-                "localhost"
+                "{{baseUrl}}"
               ],
-              "port": "3000",
               "path": [
                 "api",
                 "posts",
@@ -678,7 +821,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const res = pm.response.json()\r\n\r\npm.environment.set(\"commentId_alice\", res.data.comment.id)"
+                  "const res = pm.response.json()\r\n\r\npm.environment.set(\"commentId_alice\", res.data.comment.id)\r\n\r\npm.test(\"Status code is 200\", function () {\r\n    pm.response.to.have.status(200)\r\n})"
                 ]
               }
             }
@@ -699,12 +842,10 @@
               }
             },
             "url": {
-              "raw": "http://localhost:3000/api/posts/{{postId_alice}}/comments",
-              "protocol": "http",
+              "raw": "{{baseUrl}}/api/posts/{{postId_alice}}/comments",
               "host": [
-                "localhost"
+                "{{baseUrl}}"
               ],
-              "port": "3000",
               "path": [
                 "api",
                 "posts",
@@ -735,12 +876,10 @@
             "method": "DELETE",
             "header": [],
             "url": {
-              "raw": "http://localhost:3000/api/comments/{{commentId_alice}}",
-              "protocol": "http",
+              "raw": "{{baseUrl}}/api/comments/{{commentId_alice}}",
               "host": [
-                "localhost"
+                "{{baseUrl}}"
               ],
-              "port": "3000",
               "path": [
                 "api",
                 "comments",
@@ -788,12 +927,10 @@
               }
             },
             "url": {
-              "raw": "http://localhost:3000/api/posts/{{postId_alice_draft}}/comments",
-              "protocol": "http",
+              "raw": "{{baseUrl}}/api/posts/{{postId_alice_draft}}/comments",
               "host": [
-                "localhost"
+                "{{baseUrl}}"
               ],
-              "port": "3000",
               "path": [
                 "api",
                 "posts",
@@ -820,6 +957,15 @@
                   "const token = pm.environment.get(\"token_bob\")\r\n\r\npm.request.headers.upsert({\r\n    key: \"Authorization\",\r\n    value: `Bearer ${token}`\r\n});"
                 ]
               }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code 403 is forbidden\", function () {\n    pm.response.to.have.status(403);\n});\n\npm.test(\"Error message is correct\", function () {\n    pm.expect(pm.response.json().error).to.include(\"own post\");\n})"
+                ]
+              }
             }
           ],
           "request": {
@@ -838,12 +984,10 @@
               }
             },
             "url": {
-              "raw": "http://localhost:3000/api/posts/{{postId_alice}}",
-              "protocol": "http",
+              "raw": "{{baseUrl}}/api/posts/{{postId_alice}}",
               "host": [
-                "localhost"
+                "{{baseUrl}}"
               ],
-              "port": "3000",
               "path": [
                 "api",
                 "posts",
@@ -882,12 +1026,10 @@
               }
             },
             "url": {
-              "raw": "http://localhost:3000/api/posts/{{postId_alice}}",
-              "protocol": "http",
+              "raw": "{{baseUrl}}/api/posts/{{postId_alice}}",
               "host": [
-                "localhost"
+                "{{baseUrl}}"
               ],
-              "port": "3000",
               "path": [
                 "api",
                 "posts",
@@ -917,12 +1059,10 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "http://localhost:3000/api/posts/{{postId_alice_draft}}",
-              "protocol": "http",
+              "raw": "{{baseUrl}}/api/posts/{{postId_alice_draft}}",
               "host": [
-                "localhost"
+                "{{baseUrl}}"
               ],
-              "port": "3000",
               "path": [
                 "api",
                 "posts",
@@ -952,12 +1092,10 @@
             "method": "DELETE",
             "header": [],
             "url": {
-              "raw": "http://localhost:3000/api/comments/{{commentId_alice}}",
-              "protocol": "http",
+              "raw": "{{baseUrl}}/api/comments/{{commentId_alice}}",
               "host": [
-                "localhost"
+                "{{baseUrl}}"
               ],
-              "port": "3000",
               "path": [
                 "api",
                 "comments",
