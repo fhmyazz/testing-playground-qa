@@ -503,7 +503,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const res = pm.response.json()\r\n\r\npm.environment.set(\"postId_alice\", res.data.posts[0].id)"
+                  ""
                 ]
               }
             }
@@ -550,7 +550,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const res = pm.response.json()\r\n\r\npm.environment.set(\"postId_alice\", res.data.posts[0].id)"
+                  ""
                 ]
               }
             }
@@ -597,7 +597,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const res = pm.response.json()\r\n\r\npm.environment.set(\"postId_alice\", res.data.posts[0].id)"
+                  ""
                 ]
               }
             }
@@ -821,7 +821,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const res = pm.response.json()\r\n\r\npm.environment.set(\"commentId_alice\", res.data.comment.id)\r\n\r\npm.test(\"Status code is 200\", function () {\r\n    pm.response.to.have.status(200)\r\n})"
+                  "const res = pm.response.json()\r\n\r\npm.environment.set(\"commentId_alice\", res.data.comment.id)\r\n\r\npm.test(\"Status code is 201\", function () {\r\n    pm.response.to.have.status(201)\r\n})"
                 ]
               }
             }
@@ -906,7 +906,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const res = pm.response.json()\r\n\r\npm.environment.set(\"commentId_alice\", res.data.comment.id)"
+                  "pm.test(\"status is 400\", function() {\r\n    pm.response.to.have.status(400);\r\n})"
                 ]
               }
             }
