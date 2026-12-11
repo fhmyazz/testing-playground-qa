@@ -1,7 +1,7 @@
-const request = require("supertest")
-const BASE_URL = "http://localhost:3000"
+import { BASE_URL } from "./config.js"
+import request from "supertest"
 
-async function login(username, password){
+export async function login(username, password){
     const res = await request(BASE_URL)
         .post("/api/auth/login")
         .send({username, password})
@@ -12,5 +12,3 @@ async function login(username, password){
 
     return res.body.data.token
 }
-
-module.exports = {login}

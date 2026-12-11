@@ -1,6 +1,7 @@
-const request = require('supertest');
-const BASE_URL = "http://localhost:3000"
-const {login} = require("../helpers/auth.js")
+import { BASE_URL } from '../helpers/config.js'
+import {login} from '../helpers/auth.js'
+import {test, expect} from '@jest/globals'
+import request from 'supertest'
 
 test("alice login succeed", async() =>{
     const res = await request(BASE_URL)
